@@ -75,6 +75,12 @@ export default function DownloadPage() {
                       ))}
                     </ul>
                   )}
+
+                  {'note' in platform && (
+                    <p className="mt-4 text-sm leading-relaxed text-muted">
+                      {platform.note}
+                    </p>
+                  )}
                 </div>
               );
             })}

@@ -307,7 +307,7 @@ export const faq = [
   },
   {
     q: 'Is it free, and what does it run on?',
-    a: "Yes, Krita VCS is free and open source under the GPL-3.0 license. It runs on Windows, macOS, and Linux. The installers aren't code-signed yet, so Windows and macOS show a warning the first time you open the app: on Windows choose More info, then Run anyway, and on macOS open System Settings → Privacy & Security and choose Open Anyway.",
+    a: "Yes, Krita VCS is free and open source under the GPL-3.0 license. It runs on Windows, macOS, and Linux. The installers aren't code-signed yet, so Windows and macOS show an unknown-developer warning the first time you open the app. Getting started shows how to get past it.",
   },
   {
     q: "Can I start using it on a painting I've already been working on for a while?",
@@ -413,7 +413,11 @@ export const docsGettingStarted = {
   steps: [
     {
       title: 'Install and open.',
-      body: "Download it for free and run the installer. There's no account and no sign-in. The installers aren't code-signed yet, so the first time you open the app Windows or macOS warns you about an unknown developer. On Windows, choose More info, then Run anyway. On macOS, open System Settings → Privacy & Security and choose Open Anyway.",
+      body: "Download it for free and run the installer. There's no account and no sign-in.",
+    },
+    {
+      title: 'Get past the first-run warning.',
+      body: "The installers aren't code-signed yet, so Windows or macOS warns you about an unknown developer the first time you open the app. On Windows, choose More info, then Run anyway. On macOS, open System Settings → Privacy & Security and choose Open Anyway.",
     },
     {
       title: 'Say hello.',
@@ -458,7 +462,7 @@ export const docsFeatures: readonly FeatureDetail[] = [
     steps: [
       {
         title: 'Open Changes.',
-        body: 'A changed group of layers shows up as one row.',
+        body: 'A changed group of layers shows up as one row, and each row says what changed on it, like Opacity 40% or Hidden.',
       },
       {
         title: 'Pick what to include.',
@@ -470,7 +474,7 @@ export const docsFeatures: readonly FeatureDetail[] = [
       },
       {
         title: 'Choose Save this version.',
-        body: 'The app locks for a moment while it saves, so nothing interrupts it.',
+        body: 'The button stays gray until the changes have loaded, so you see them before you save. While it saves, the app locks for a moment so nothing interrupts it.',
       },
     ],
     note: {
@@ -531,12 +535,12 @@ export const docsFeatures: readonly FeatureDetail[] = [
       },
       {
         title: 'Click a layer.',
-        body: "The highlight then shows only that layer's changes, and the side panel shows its type, visibility, opacity, blend mode and painted area.",
+        body: "The highlight then shows only that layer's changes, and the side panel shows its type, visibility, opacity, blend mode and painted area. A changed setting shows its old value beside the new one, like 100% → 40%.",
       },
     ],
     note: {
       tone: 'cool',
-      body: 'Changed pixels get a tint and a dashed outline that follows their shape, and palettes saved inside the painting are compared swatch by swatch.',
+      body: 'Changed pixels get a tint and a dashed outline that follows their shape, even a faint stroke or a single pixel. Hiding, moving or renaming a layer counts too. Palettes saved inside the painting are compared swatch by swatch.',
     },
   },
   {
@@ -1022,7 +1026,7 @@ export const pluginSubchapters: readonly FeatureDetail[] = [
       },
       {
         title: 'Point it at kvc, if it asks.',
-        body: "On Windows, and on Linux with the .deb or .rpm, the panel usually finds kvc by itself. If not, click Locate kvc and pick kvc.exe in the app's install folder (usually %LOCALAPPDATA%\\Krita-VC) on Windows, /Applications/Krita-VC.app/Contents/MacOS/kvc on macOS (press Cmd+Shift+G and paste the path), or /usr/bin/kvc on Linux. The AppImage keeps kvc where Krita can't reach it, so install the .deb or .rpm to use the panel.",
+        body: "On Windows, and on Linux with the .deb or .rpm, the panel usually finds kvc by itself. If not, click Locate kvc and pick kvc.exe in the app's install folder (%LOCALAPPDATA%\\Krita-VC for just you, C:\\Program Files\\Krita-VC for everyone) on Windows, /Applications/Krita-VC.app/Contents/MacOS/kvc on macOS (press Cmd+Shift+G and paste the path), or /usr/bin/kvc on Linux. The AppImage keeps kvc where Krita can't reach it, so install the .deb or .rpm to use the panel.",
       },
     ],
     closing:
@@ -1160,6 +1164,8 @@ export const platformDownloads = {
         label: '.msi installer',
       },
     ],
+    // Shown under the buttons on /download; only Windows has a choice to explain.
+    note: 'The .exe asks whether to install for just you or everyone on the computer, and administrators see a permission prompt either way. The .msi always installs for everyone.',
   },
   macos: {
     name: 'macOS',
@@ -1222,7 +1228,7 @@ export const downloadPage = {
     'Download Krita VCS for free: installers for Windows, macOS, and Linux, all local-only, no accounts.',
   title: 'Download Krita VCS',
   intro:
-    'Free, open source, and local-only on Windows, macOS, and Linux. Pick a platform below. The installer works the same way on all three.',
+    'Free, open source, and local-only on Windows, macOS, and Linux. Pick a platform below.',
   versionNote: `v${download.version} · Free, open source, local-only`,
   closing: [
     {
@@ -1447,7 +1453,7 @@ export const comparePage = {
     {
       title: 'Changed layers get a dashed outline.',
       body: [
-        'Krita VCS reads your file layer by layer, so it can tell you which layers moved and which sat still. Changed regions get a tint and a dashed outline, and untouched layers are left alone. When a painting has forty layers and you only touched three, you find those three immediately. Click one and the highlight narrows to that layer alone.',
+        'Krita VCS reads your file layer by layer, so it can tell you which layers changed and which sat still, even if you only hid, moved or renamed one. Changed regions get a tint and a dashed outline, and untouched layers are left alone. When a painting has forty layers and you only touched three, you find those three immediately. Click one and the highlight narrows to that layer alone.',
         'That also means comparing does not depend on you remembering what you did. The file remembers.',
       ],
     },
