@@ -73,5 +73,8 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "Sync installers for krita-vc ${{ steps.release.outputs.tag }}"
+            # main may have moved while this job ran (e.g. a copy update pushed right
+            # after publishing); replay the sync commit on top instead of being rejected.
+            git pull --rebase origin main
             git push
           fi
