@@ -4,6 +4,7 @@ import {
   docsChapters,
   discoveryPages,
   privacyPage,
+  termsPage,
   downloadPage,
 } from '@/lib/content';
 
@@ -63,5 +64,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.3,
   };
 
-  return [home, ...discovery, ...docsPages, download, privacy];
+  const terms = {
+    url: abs(`/${termsPage.slug}`),
+    lastModified: now,
+    changeFrequency: 'yearly' as const,
+    priority: 0.3,
+  };
+
+  return [home, ...discovery, ...docsPages, download, privacy, terms];
 }

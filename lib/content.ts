@@ -1329,6 +1329,74 @@ export const privacyPage = {
   ],
 } as const;
 
+// The /terms page, the privacy page's sibling (same LegalPage template). The
+// app's real terms are the GPL-3.0, so this mostly points at it and says the
+// rest plainly. No governing-law clause: the maker hasn't picked one, and a
+// made-up jurisdiction would be worse than none.
+export const termsPage = {
+  slug: 'terms',
+  metaTitle: 'Terms of Service',
+  metaDescription:
+    'Krita VCS is free, open source software under the GPL-3.0. Your paintings stay yours and the app comes with no warranty. This page covers the rest in plain language.',
+  title: 'Terms of Service',
+  updated: 'December 4, 2026',
+  intro:
+    'The short version: Krita VCS is free and open source, and you can use it for anything, personal or commercial. Your paintings stay yours. The app comes with no warranty, though, so keep backups of any work that matters to you.',
+  sections: [
+    {
+      heading: 'Using the app',
+      body: [
+        "Krita VCS is free to use for any purpose. You don't need an account, and you don't have to agree to anything before you open it.",
+        "The app's code is released under the GNU General Public License, version 3 (GPL-3.0). That license is what decides how you can copy, change and share the software itself. Nothing on this page takes away any right the license gives you.",
+      ],
+      linkLabel: 'Read the GPL-3.0 license',
+      linkHref: `${repoUrl}/blob/main/LICENSE`,
+    },
+    {
+      heading: 'Your paintings',
+      body: [
+        'Everything you make and track with Krita VCS belongs to you, and so does its version history. The app claims no rights to your work, and since it all stays on your computer, we never see it.',
+      ],
+    },
+    {
+      heading: 'No warranty',
+      body: [
+        'We built Krita VCS carefully to protect your history, but it comes as is, without any warranty, as the GPL-3.0 sets out. Software can have bugs and drives can fail, so keep your own backups of paintings you care about. The Backup button in the app saves them to a single file.',
+        "As far as the law allows, the maker isn't liable for lost work or any other harm that comes from using the app or this website.",
+      ],
+    },
+    {
+      heading: 'Not affiliated with Krita',
+      body: [
+        'Krita VCS is an independent project. It works with Krita, but it isn\'t made by, endorsed by or affiliated with Krita or the Krita Foundation. "Krita" is used only to say what the app works with.',
+      ],
+    },
+    {
+      heading: 'This website',
+      body: [
+        "You're welcome to link to this website and share it. Please don't copy it to pass off another app as Krita VCS, or to pose as its maker.",
+        "If you download Krita VCS from GitHub instead of here, GitHub's own terms cover that visit. How this website and the app handle your data is covered in the Privacy Policy.",
+      ],
+      linkLabel: 'Read the Privacy Policy',
+      linkHref: '/privacy',
+    },
+    {
+      heading: 'Changes to these terms',
+      body: [
+        'If anything here ever changes, the "last updated" date at the top will change with it. The full history is public in this site\'s own repository, like everything else about it.',
+      ],
+    },
+    {
+      heading: 'Contact',
+      body: [
+        'Krita VCS is made by one person, not a company. Questions about these terms, or anything else: reach out at anzelsakamoto@gmail.com, or on GitHub.',
+      ],
+      linkLabel: 'Find me on GitHub',
+      linkHref: links.profile,
+    },
+  ],
+} as const;
+
 // Discovery / landing pages. Nobody searches the product name, so these target
 // the *problems* painters actually search for. Each renders at /<slug> via the
 // shared DiscoveryPage template, reusing the Section layout + honest media.
@@ -1590,5 +1658,8 @@ export const footer = {
   signature: 'Made for painters by Zeru Sakamoto.',
   license: 'Free and open source · GPL-3.0 license',
   aliasNote: 'Also called KVC, Krita VC, or Krita Version Control.',
-  legal: { label: 'Privacy', href: '/privacy' },
+  legal: [
+    { label: 'Privacy', href: '/privacy' },
+    { label: 'Terms', href: '/terms' },
+  ],
 } as const;

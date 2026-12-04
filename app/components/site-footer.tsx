@@ -64,13 +64,18 @@ export default function SiteFooter() {
         </div>
 
         <p className="mt-16 text-xs text-muted">
-          © {new Date().getFullYear()} {site.name} ·{' '}
-          <Link
-            href={footer.legal.href}
-            className="transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-          >
-            {footer.legal.label}
-          </Link>
+          © {new Date().getFullYear()} {site.name}
+          {footer.legal.map((l) => (
+            <span key={l.href}>
+              {' · '}
+              <Link
+                href={l.href}
+                className="transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+              >
+                {l.label}
+              </Link>
+            </span>
+          ))}
         </p>
       </div>
     </footer>

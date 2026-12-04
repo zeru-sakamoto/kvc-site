@@ -290,15 +290,23 @@ shared via `app/components/file-download-link.tsx` (also used by `plugin-downloa
 rather than repeated per card. Closes with a line pointing to Getting started for install steps
 and to GitHub for release notes or older versions.
 
-### `/privacy` route
+### `/privacy` and `/terms` routes
 
-A standalone top-level page (`app/privacy/page.tsx`), same structural pattern as `/plugin`: intro
+Two standalone top-level pages (`app/privacy/page.tsx`, `app/terms/page.tsx`) rendered by one
+shared template, `app/components/legal-page.tsx` (`LegalPage`), so the two can't drift apart. A
+section link starting with `/` renders as `next/link`; anything else opens in a new tab. Same
+structural pattern as `/plugin`: intro
 (h1 + lede + "last updated" line) then a single prose section, no `DiscoveryPage`/download-CTA
 template since that doesn't fit a legal document. Content is a short, true policy, not padded
 boilerplate — the app is fully offline (no telemetry, no network calls) and the site has no
 analytics or cookies, so there's little to disclose. Copy lives in `privacyPage` in
 `lib/content.ts`. Linked from the footer's copyright line (`footer.legal`), not a nav link or its
 own column. Exists mainly as the privacy-policy URL required for a Microsoft Store submission.
+
+`/terms` copy lives in `termsPage`. The app's real terms are the GPL-3.0, so the page points at
+the license and plainly covers the rest: ownership of your paintings, no warranty (keep backups),
+no affiliation with Krita, site use, contact. It deliberately has no governing-law clause, since
+none has been chosen. Exists mainly as the terms-of-service URL a Discord application requires.
 
 ## GSAP Animation
 
@@ -598,7 +606,8 @@ if (!preferReduced) {
 - **Footer (`site-footer.tsx`):** maker signature, license, link columns — Product, **Guides**
   (derived from `discoveryPages`, so a new guide needs one entry), Maker. Row wraps (`flex-wrap`) so three columns stay mobile-safe.
   Internal links use `next/link`; external repo links keep `target="_blank"`. The copyright line
-  also carries a lone `Privacy` link (`footer.legal`) — no fourth column for one link.
+  also carries the `Privacy` and `Terms` links (`footer.legal`, `·`-separated) — no fourth
+  column for two links.
 - **JSON-LD (`json-ld.tsx`):** renders one `application/ld+json` block from a passed object,
   escaping `<` to close the `</script>` breakout. Reused by layout, home, docs, discovery pages.
 - **Discovery page (`discovery-page.tsx`):** shared template for the SEO landing routes — intro
@@ -606,7 +615,7 @@ if (!preferReduced) {
   cross-link list (the other `discoveryPages`), closing CTA, `BreadcrumbList` + `Article`
   JSON-LD. Copy lives in `lib/content.ts`.
 - **404 (`not-found.tsx`):** eyebrow + h1 + three pill links (home, getting started, download),
-  `robots: { index: false }`. Same read-once framing as `/privacy`.
+  `robots: { index: false }`. Same read-once framing as `/privacy` and `/terms`.
 
 ## External Links
 
