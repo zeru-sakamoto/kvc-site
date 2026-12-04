@@ -1272,7 +1272,7 @@ export const privacyPage = {
   metaDescription:
     "Krita VCS collects nothing: no accounts, no telemetry, no analytics, no cookies. Here's exactly what the app and this website do and don't do with your data.",
   title: 'Privacy Policy',
-  updated: 'October 16, 2026',
+  updated: 'December 4, 2026',
   intro:
     "The short version: Krita VCS doesn't collect anything. No accounts, no telemetry, no analytics, no cookies. Everything below explains what that means, in plain language.",
   sections: [
@@ -1284,6 +1284,13 @@ export const privacyPage = {
       ],
       linkLabel: 'View the source on GitHub',
       linkHref: links.repo,
+    },
+    {
+      heading: 'Discord status (optional)',
+      body: [
+        'Krita VCS can show "Playing Krita Version Control" as your Discord status. It\'s off unless you turn on "Show in Discord status" in the app\'s Settings.',
+        "When it's on, the app tells the Discord app on your computer that Krita VCS is open, along with its logo and how long it's been running. Discord shows that to your friends, the same way it shows a game you're playing. The app never sends the names of your paintings or anything in them, and it still makes no internet connection of its own. Once your status reaches Discord, Discord's privacy policy covers what happens to it.",
+      ],
     },
     {
       heading: 'This website',
